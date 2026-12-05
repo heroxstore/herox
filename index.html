@@ -60,6 +60,12 @@ footer{text-align:center;color:#59606d;font-size:12px;padding:28px 10px}
 .sheet.open{display:flex}
 .panel{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;padding:18px;max-height:85vh;overflow:auto}
 .panel h3{margin-bottom:12px}
+/* cart sheet: fits the viewport, submit button always visible */
+#sheet .panel{max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:0}
+#sheet .sheetfoot{position:sticky;bottom:0;z-index:3;margin:10px -18px 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e8e8e8;box-shadow:0 -8px 16px rgba(0,0,0,.07)}
+#sheet .sheetfoot .send{margin-top:0}
+#sheet .sheetfoot .close{margin-top:6px}
+@media (max-height:640px){#sheet .panel{max-height:94vh;max-height:94dvh}}
 .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #262c37}
 .row img{width:48px;height:48px;border-radius:10px;object-fit:cover}
 .row .n{flex:1;font-size:14px}.row .n small{display:block;color:var(--mut)}
@@ -249,8 +255,8 @@ input,select{background:#fff;color:#0f1111;border:1px solid #888c8c}
 <div class="payopt" onclick="pickPay(this,'vc')"><input type="radio" name="pay"><div><b>📱 فودافون كاش</b><small>ابعت الطلب الأول، ونأكد معاك على واتساب المخزون والشحن والإجمالي النهائي. بعدها بس هنبعتلك رقم المحفظة تحوّل عليها. متحوّلش أي فلوس قبل التأكيد.<b id="vcnum" style="display:none"></b></small></div></div>
 </div>
 <div id="loginhint" style="display:none;font-size:13px;color:var(--acc2);padding:4px 0">لازم تسجّل دخولك الأول عشان تكمّل الطلب. <button class="linkbtn" onclick="closeCart();pend=true;openAuth()">سجّل دخولك أو اعمل حساب</button></div>
-<div style="font-size:12.5px;color:#565959;padding:2px 0 8px">الاسترجاع خلال 14 يوم من الاستلام. <button class="linkbtn" onclick="openPol()">اقرأ سياسة الاسترجاع</button></div><button class="send" onclick="sendOrder()">ابعت الطلب على واتساب</button>
-<button class="close" onclick="closeCart()">كمّل تسوق</button>
+<div style="font-size:12.5px;color:#565959;padding:2px 0 8px">الاسترجاع خلال 14 يوم من الاستلام. <button class="linkbtn" onclick="openPol()">اقرأ سياسة الاسترجاع</button></div><div class="sheetfoot"><button class="send" onclick="sendOrder()">ابعت الطلب على واتساب</button>
+<button class="close" onclick="closeCart()">كمّل تسوق</button></div>
 </div></div>
 <div class="sheet" id="authSheet" onclick="if(event.target===this)closeAuth()"><div class="panel">
 <div id="authForms" class="authbox">
@@ -429,4 +435,4 @@ depts();chips();grid();
 (function(){var m=(location.search+location.hash).match(/[?#&]p=([a-f0-9]{8})/);if(m){var ix=PRODUCTS.findIndex(function(p){return p.id===m[1]});if(ix>=0)openDetail(ix)}})();
 </script>
 </body>
-</html>
+ </html>
