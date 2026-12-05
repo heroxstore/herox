@@ -1,0 +1,35 @@
+name: build-product-pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - pages.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate product pages and sitemap
+        run: python3 pages.py
+      - name: Commit generated pages
+        run: |
+          git config user.name "herox-bot"
+          git config user.email "herox01064@gmail.com"
+          git add -A p sitemap.xml
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "build product pages [skip ci]"
+          git push
