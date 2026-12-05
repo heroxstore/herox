@@ -24,4 +24,11 @@ for p in P:
     open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page)
     sm.append('<url><loc>%s</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>'%url)
 open(os.path.join(out,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(sm)+'</urlset>')
+# prune pages for products no longer in the catalog
+keep={p["id"] for p in P}
+pdir=os.path.join(out,"p")
+if os.path.isdir(pdir):
+    for d in os.listdir(pdir):
+        if d not in keep:
+            shutil.rmtree(os.path.join(pdir,d), ignore_errors=True)
 print("pages",len(P),"sitemap urls",len(sm))
