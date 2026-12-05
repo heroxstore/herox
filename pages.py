@@ -10,7 +10,7 @@ e=html.escape
 CSS="body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;background:#eaeded;color:#0f1111}header{background:#131921;padding:12px 14px}header a{color:#fff;font-weight:900;font-size:22px;text-decoration:none}header b{color:#febd69}main{max-width:640px;margin:0 auto;background:#fff;padding:0 0 24px}.im{background:#fff;text-align:center}.im img{max-width:100%;max-height:70vh;width:auto;height:auto;object-fit:contain}.b{padding:14px 16px}h1{font-size:19px;line-height:1.6;margin:4px 0}.pr{font-size:28px;font-weight:700;color:#b12704}.tr{color:#007600;font-size:13px;margin:4px 0}.btn{display:block;text-align:center;background:#ffd814;color:#0f1111;font-weight:700;border-radius:22px;padding:14px;text-decoration:none;margin:12px 0}h2{font-size:16px;border-top:1px solid #e3e6e6;padding-top:12px;margin-top:16px}p,li{font-size:14px;line-height:1.9;color:#333}ul{padding-right:20px}.cat{font-size:12px;color:#565959}"
 sm=['<url><loc>%s</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>'%U]
 for p in P:
-    d=os.path.join(out,"p",p["id"]); os.makedirs(d)
+    d=os.path.join(out,"p",p["id"]); os.makedirs(d, exist_ok=True)
     url="%sp/%s/"%(U,p["id"])
     sub=p["cat"]+((" · "+p["sub"]) if p.get("sub") else "")
     desc=p["desc"]
